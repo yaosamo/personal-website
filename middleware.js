@@ -27,8 +27,8 @@ export function middleware(request) {
       url.pathname = `/apex${pathname}`;
       return NextResponse.rewrite(url);
     }
-    // The apps page's own images load here rather than through a redirect.
-    if (pathname.startsWith("/images/")) {
+    // The apps page's own images and app landing pages stay on the apex domain.
+    if (pathname.startsWith("/images/") || pathname === "/distance-your-throw") {
       return NextResponse.next();
     }
     return NextResponse.redirect(
